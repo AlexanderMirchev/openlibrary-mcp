@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  mcp-openlibrary:
+    build: .
+    image: mcp-openlibrary:local
+    ports:
+      - "3000:3000"
+    environment:
+      - TRANSPORT=http
+      - PORT=3000
+  mcp-openlibrary-stdio:
+    image: mcp-openlibrary:local # Use the same built image
+    stdin_open: true
+    tty: false # Important: no TTY for stdio
+    working_dir: /app
+    command: ["node", "dist/server.js", "--transport", "stdio"]
